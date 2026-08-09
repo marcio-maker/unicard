@@ -8,7 +8,7 @@
     /* ===== IMPORTS ===== */
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
 
-    /* ===== RESET & VARIAVEIS ===== */
+    /* ===== RESET & VARIÁVEIS ===== */
     * {
       margin: 0;
       padding: 0;
@@ -20,14 +20,16 @@
       --bg-card: #1a1612;
       --text: #f0ebe4;
       --text-sec: #d4c9bc;
-      --text-muted: #8a8278;
+      --text-muted: #a89e92;
       --gold: #c9a96e;
       --gold-light: #e8d5a8;
       --gold-glow: rgba(201, 169, 110, .12);
-      --border: rgba(201, 169, 110, .08);
+      --border: rgba(201, 169, 110, .12);
       --radius: 12px;
       --transition: .3s cubic-bezier(.25, .46, .45, .94);
       --t6: .5s cubic-bezier(.23, 1, .32, 1);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, .5);
+      --shadow-modal: 0 20px 60px rgba(0, 0, 0, .8);
     }
 
     html, body {
@@ -40,9 +42,21 @@
     }
 
     body {
-      padding: 12px;
-      max-width: 1200px;
+      padding: 16px;
+      max-width: 1400px;
       margin: 0 auto;
+    }
+
+    @media (min-width: 768px) { body { padding: 24px; } }
+    @media (min-width: 1024px) { body { padding: 32px; } }
+
+    /* ============================================================
+       FOCUS VISIBLE (Acessibilidade)
+       ============================================================ */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+      border-radius: 4px;
     }
 
     /* ============================================================
@@ -153,7 +167,6 @@
       border-radius: 30px;
       font-size: .8rem;
       font-weight: 500;
-      font-family: 'Inter', sans-serif;
       opacity: 0;
       transform: translateY(20px) scale(0.95);
       transition: all .4s cubic-bezier(.23, 1, .32, 1);
@@ -304,6 +317,7 @@
       -webkit-overflow-scrolling: touch;
       transition: all var(--transition);
       scroll-snap-type: x mandatory;
+      position: relative;
     }
     .filters.hidden { display: none; }
     .filters::-webkit-scrollbar { display: none; }
@@ -332,6 +346,19 @@
       border-color: var(--gold);
     }
 
+    /* Indicador de scroll nos filtros */
+    .filters::after {
+      content: '';
+      position: sticky;
+      right: 0;
+      top: 0;
+      width: 30px;
+      height: 100%;
+      background: linear-gradient(to right, transparent, var(--bg));
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
     /* ============================================================
        MASONRY HOME
        ============================================================ */
@@ -340,7 +367,6 @@
       column-gap: 12px;
     }
     @media (min-width: 600px) {
-      body { padding: 20px; }
       .masonry-home { column-count: 3; column-gap: 16px; }
     }
     @media (min-width: 900px) {
@@ -352,7 +378,7 @@
        ============================================================ */
     .card-home {
       break-inside: avoid;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
       background: var(--bg-card);
       border-radius: var(--radius);
       overflow: hidden;
@@ -365,7 +391,7 @@
     .card-home:hover {
       border-color: rgba(201, 169, 110, .35);
       transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, .5);
+      box-shadow: var(--shadow-card);
       z-index: 10;
     }
     .card-home-img {
@@ -405,18 +431,12 @@
       background: var(--gold);
       color: #0a0808;
     }
-    .badge-corte { border-color: #4ecdc4; color: #4ecdc4; }
-    .badge-coloracao { border-color: #ff6b6b; color: #ff6b6b; }
-    .badge-penteado { border-color: #a29bfe; color: #a29bfe; }
-    .badge-acessorio { border-color: #feca57; color: #feca57; }
-    .badge-produto { border-color: #45b7d1; color: #45b7d1; }
-    .badge-kit { border-color: #ff9ff3; color: #ff9ff3; }
-    .card-home:hover .badge-corte { background: #4ecdc4; color: #0a0808; }
-    .card-home:hover .badge-coloracao { background: #ff6b6b; color: #0a0808; }
-    .card-home:hover .badge-penteado { background: #a29bfe; color: #0a0808; }
-    .card-home:hover .badge-acessorio { background: #feca57; color: #0a0808; }
-    .card-home:hover .badge-produto { background: #45b7d1; color: #0a0808; }
-    .card-home:hover .badge-kit { background: #ff9ff3; color: #0a0808; }
+    .badge-morena-fria { border-color: #4ecdc4; color: #4ecdc4; }
+    .badge-morena-bege { border-color: #feca57; color: #feca57; }
+    .badge-morena-quente { border-color: #ff6b6b; color: #ff6b6b; }
+    .card-home:hover .badge-morena-fria { background: #4ecdc4; color: #0a0808; }
+    .card-home:hover .badge-morena-bege { background: #feca57; color: #0a0808; }
+    .card-home:hover .badge-morena-quente { background: #ff6b6b; color: #0a0808; }
 
     .card-home-actions {
       position: absolute;
@@ -550,7 +570,7 @@
     .modal-hero:hover {
       border-color: rgba(201, 169, 110, .35);
       transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, .5);
+      box-shadow: var(--shadow-modal);
     }
     @media (min-width: 600px) {
       .modal-hero { max-width: 420px; max-height: 72vh; min-height: 420px; }
@@ -828,7 +848,7 @@
     .modal-card-item:hover {
       border-color: rgba(201, 169, 110, .35);
       transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, .5);
+      box-shadow: var(--shadow-card);
       z-index: 10;
     }
     .modal-card-item img {
@@ -870,18 +890,12 @@
       background: var(--gold);
       color: #0a0808;
     }
-    .modal-card-item .badge-corte { border-color: #4ecdc4; color: #4ecdc4; }
-    .modal-card-item .badge-coloracao { border-color: #ff6b6b; color: #ff6b6b; }
-    .modal-card-item .badge-penteado { border-color: #a29bfe; color: #a29bfe; }
-    .modal-card-item .badge-acessorio { border-color: #feca57; color: #feca57; }
-    .modal-card-item .badge-produto { border-color: #45b7d1; color: #45b7d1; }
-    .modal-card-item .badge-kit { border-color: #ff9ff3; color: #ff9ff3; }
-    .modal-card-item:hover .badge-corte { background: #4ecdc4; color: #0a0808; }
-    .modal-card-item:hover .badge-coloracao { background: #ff6b6b; color: #0a0808; }
-    .modal-card-item:hover .badge-penteado { background: #a29bfe; color: #0a0808; }
-    .modal-card-item:hover .badge-acessorio { background: #feca57; color: #0a0808; }
-    .modal-card-item:hover .badge-produto { background: #45b7d1; color: #0a0808; }
-    .modal-card-item:hover .badge-kit { background: #ff9ff3; color: #0a0808; }
+    .modal-card-item .badge-morena-fria { border-color: #4ecdc4; color: #4ecdc4; }
+    .modal-card-item .badge-morena-bege { border-color: #feca57; color: #feca57; }
+    .modal-card-item .badge-morena-quente { border-color: #ff6b6b; color: #ff6b6b; }
+    .modal-card-item:hover .badge-morena-fria { background: #4ecdc4; color: #0a0808; }
+    .modal-card-item:hover .badge-morena-bege { background: #feca57; color: #0a0808; }
+    .modal-card-item:hover .badge-morena-quente { background: #ff6b6b; color: #0a0808; }
 
     .modal-card-item .item-label {
       position: absolute;
@@ -952,15 +966,28 @@
       user-select: none;
       -webkit-user-select: none;
       transition: background .3s;
+      position: relative;
     }
     .sheet-handle:hover { background: rgba(255, 255, 255, .4); }
     .sheet-handle:active { cursor: grabbing; }
+    .sheet-handle::after {
+      content: '↕ Arraste para expandir';
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: .5rem;
+      color: var(--text-muted);
+      opacity: 0.4;
+      white-space: nowrap;
+      letter-spacing: .05em;
+    }
 
     .sheet-scroll {
       flex: 1;
       overflow-y: auto;
-      padding-right: 4px;
-      margin-right: -4px;
+      padding-right: 8px;
+      margin-right: -8px;
       scrollbar-width: thin;
       scrollbar-color: var(--gold) transparent;
     }
@@ -1286,6 +1313,23 @@
       display: inline-block;
       border: 1px solid var(--border);
     }
+    .empty-state .empty-btn {
+      margin-top: 16px;
+      padding: 8px 24px;
+      background: var(--gold);
+      color: #0a0808;
+      border: none;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all var(--transition);
+    }
+    .empty-state .empty-btn:hover {
+      transform: scale(1.05);
+      background: var(--gold-light);
+    }
 
     /* ============================================================
        UTILITÁRIOS
@@ -1314,6 +1358,7 @@
         height: 60%;
         padding: 16px 16px 24px;
       }
+      .sheet-handle::after { content: '↕ Arraste'; }
       .kit-acordeao-title { font-size: .85rem; }
       .kit-acordeao-title .sub { font-size: .6rem; display: block; margin-left: 0; }
       .kit-item-row { flex-wrap: wrap; gap: 6px; }
@@ -1464,12 +1509,24 @@
     }
 
     // ============================================================
+    // STATE
+    // ============================================================
+    var state = {
+      favorites: [],
+      currentFilter: 'all',
+      showingFavorites: false,
+      isSheetOpen: false,
+      isSheetFull: false,
+      currentKey: null
+    };
+
+    // ============================================================
     // DADOS
     // ============================================================
     var FALLBACK_IMG = 'https://i.pinimg.com/736x/1e/59/3c/1e593c46f134db1bc0233b96d12d555f.jpg';
     var styleData = {};
 
-    // ===== KITS DE COLORAÇÃO (2 por card) =====
+    // ===== KITS DE COLORAÇÃO =====
     function createColoracaoKits(cardName, ton, ox, tonalizante, revelador) {
       return {
         kits: [
@@ -1499,7 +1556,7 @@
       };
     }
 
-    // ===== KITS DE CUIDADOS (3 marcas × 4 produtos = 12 itens) =====
+    // ===== KITS DE CUIDADOS =====
     var cuidadosKits = {
       kits: [
         {
@@ -1538,7 +1595,7 @@
       ]
     };
 
-    // ===== CARD 1: MORENA FRIA =====
+    // ===== CRIAÇÃO DOS CARDS =====
     function createMorenaFria() {
       var id = 'morena-fria';
       styleData[id] = {
@@ -1562,7 +1619,6 @@
       };
     }
 
-    // ===== CARD 2: MORENA BEGE =====
     function createMorenaBege() {
       var id = 'morena-bege';
       styleData[id] = {
@@ -1586,7 +1642,6 @@
       };
     }
 
-    // ===== CARD 3: MORENA QUENTE =====
     function createMorenaQuente() {
       var id = 'morena-quente';
       styleData[id] = {
@@ -1610,7 +1665,7 @@
       };
     }
 
-    // Criar todos os cards
+    // Inicializar dados
     createMorenaFria();
     createMorenaBege();
     createMorenaQuente();
@@ -1624,24 +1679,19 @@
     function setFavs(arr) {
       try { localStorage.setItem('hairos_favorites', JSON.stringify(arr)); } catch {}
     }
-    var favorites = getFavs();
-    var currentFilter = 'all';
-    var showingFavorites = false;
-    var isSheetOpen = false;
-    var isSheetFull = false;
-    var currentKey = null;
+    state.favorites = getFavs();
 
     function updateFavCounter() {
-      document.getElementById('favCount').textContent = favorites.length;
+      document.getElementById('favCount').textContent = state.favorites.length;
     }
     updateFavCounter();
 
-    function isFav(key) { return favorites.indexOf(key) !== -1; }
+    function isFav(key) { return state.favorites.indexOf(key) !== -1; }
 
     function toggleFav(key, btn) {
-      var idx = favorites.indexOf(key);
-      if (idx !== -1) { favorites.splice(idx, 1); } else { favorites.push(key); }
-      setFavs(favorites);
+      var idx = state.favorites.indexOf(key);
+      if (idx !== -1) { state.favorites.splice(idx, 1); } else { state.favorites.push(key); }
+      setFavs(state.favorites);
       updateFavCounter();
       if (btn) {
         btn.classList.toggle('favorited', isFav(key));
@@ -1671,21 +1721,21 @@
     }
 
     function getFilteredKeys() {
-      if (showingFavorites) return favorites;
+      if (state.showingFavorites) return state.favorites;
       var keys = Object.keys(styleData);
-      if (currentFilter === 'all') return keys;
-      return keys.filter(function(key) { return styleData[key].categoria === currentFilter; });
+      if (state.currentFilter === 'all') return keys;
+      return keys.filter(function(key) { return styleData[key].categoria === state.currentFilter; });
     }
 
     function goToHome() {
       if (document.getElementById('modalOverlay').classList.contains('open')) { closeModal(); }
-      if (showingFavorites) {
-        showingFavorites = false;
+      if (state.showingFavorites) {
+        state.showingFavorites = false;
         document.getElementById('favToggleBtn').classList.remove('active');
         document.getElementById('filters').classList.remove('hidden');
         document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
         document.querySelector('[data-filter="all"]').classList.add('active');
-        currentFilter = 'all';
+        state.currentFilter = 'all';
         renderHome();
       }
     }
@@ -1701,7 +1751,7 @@
       container.innerHTML = '';
       var filteredKeys = getFilteredKeys();
 
-      if (showingFavorites) {
+      if (state.showingFavorites) {
         title.innerHTML = '<span>✦</span> <span class="highlight">Favoritos</span> <span>✦</span>';
         vitrineBadge.classList.add('visible');
         brandSub.innerHTML = '✦ <span class="highlight">Morena Collection</span>';
@@ -1712,8 +1762,14 @@
       }
 
       if (filteredKeys.length === 0) {
-        var isFavView = showingFavorites;
-        container.innerHTML = '<div class="empty-state"><div class="empty-icon">' + (isFavView ? '💔' : '✨') + '</div><div class="empty-title">' + (isFavView ? 'Nenhum favorito' : 'Nenhum item encontrado') + '</div><div class="empty-sub">' + (isFavView ? 'Comece a favoritar seus estilos!' : 'Tente outra categoria') + '</div>' + (isFavView ? '<div class="empty-hint">Clique no ♥ nos cards para favoritar</div>' : '') + '</div>';
+        var isFavView = state.showingFavorites;
+        container.innerHTML = '<div class="empty-state">' +
+          '<div class="empty-icon">' + (isFavView ? '💔' : '✨') + '</div>' +
+          '<div class="empty-title">' + (isFavView ? 'Nenhum favorito' : 'Nenhum item encontrado') + '</div>' +
+          '<div class="empty-sub">' + (isFavView ? 'Comece a favoritar seus estilos!' : 'Tente outra categoria') + '</div>' +
+          (isFavView ? '<div class="empty-hint">Clique no ♥ nos cards para favoritar</div>' : '') +
+          (isFavView ? '<button class="empty-btn" onclick="goToHome()">Ver todos os estilos</button>' : '') +
+          '</div>';
         return;
       }
 
@@ -1747,13 +1803,13 @@
         favBtn.addEventListener('click', function(e) {
           e.stopPropagation();
           toggleFav(this.dataset.key, this);
-          if (showingFavorites) renderHome();
+          if (state.showingFavorites) renderHome();
         });
         actions.appendChild(favBtn);
         card.appendChild(actions);
 
         var badge = document.createElement('div');
-        badge.className = 'card-home-badge badge-coloracao';
+        badge.className = 'card-home-badge badge-' + data.categoria;
         badge.textContent = data.badge;
         card.appendChild(badge);
 
@@ -1800,7 +1856,7 @@
         img.addEventListener('error', function() { this.src = FALLBACK_IMG; });
         card.appendChild(img);
         var badge = document.createElement('div');
-        badge.className = 'modal-item-badge badge-coloracao';
+        badge.className = 'modal-item-badge badge-' + data.categoria;
         badge.textContent = data.badge;
         card.appendChild(badge);
         var label = document.createElement('div');
@@ -1810,9 +1866,9 @@
 
         card.addEventListener('click', function(e) {
           e.stopPropagation();
-          if (isSheetOpen) closeSheet();
+          if (state.isSheetOpen) closeSheet();
           var imgSrc = this.dataset.imgUrl;
-          var currentData = styleData[currentKey];
+          var currentData = styleData[state.currentKey];
           if (currentData && currentData.variants && currentData.variants.indexOf(imgSrc) !== -1) {
             var heroImg = document.getElementById('modalImg');
             heroImg.classList.add('loading');
@@ -1850,7 +1906,6 @@
         var acordeao = document.createElement('div');
         acordeao.className = 'kit-acordeao';
 
-        // HEADER
         var header = document.createElement('div');
         header.className = 'kit-acordeao-header';
         var left = document.createElement('div');
@@ -1870,7 +1925,6 @@
         header.appendChild(arrow);
         acordeao.appendChild(header);
 
-        // BODY
         var body = document.createElement('div');
         body.className = 'kit-acordeao-body';
 
@@ -1899,7 +1953,6 @@
           body.appendChild(row);
         });
 
-        // BOTÃO KIT COMPLETO
         var complete = document.createElement('a');
         complete.className = 'kit-complete';
         complete.href = kit.link || '#';
@@ -1910,7 +1963,6 @@
 
         acordeao.appendChild(body);
 
-        // CLICK PARA ABRIR/FECHAR
         header.addEventListener('click', function(e) {
           e.stopPropagation();
           acordeao.classList.toggle('open');
@@ -1926,8 +1978,8 @@
     function openModal(key) {
       var data = styleData[key];
       if (!data) return;
-      currentKey = key;
-      if (isSheetOpen) closeSheet();
+      state.currentKey = key;
+      if (state.isSheetOpen) closeSheet();
 
       var img = document.getElementById('modalImg');
       img.classList.add('loading');
@@ -1958,11 +2010,9 @@
       document.getElementById('sheetSub').textContent = data.title;
       document.getElementById('sheetDesc').textContent = data.desc;
 
-      // Renderiza os kits
       renderKitList('coloracaoItems', data.coloracao);
       renderKitList('cuidadosItems', data.cuidados);
 
-      // Abre coloração por padrão, fecha cuidados
       document.getElementById('listaColoracao').classList.add('show');
       document.getElementById('listaCuidados').classList.remove('show');
       document.getElementById('btnColoracao').classList.add('active');
@@ -1976,29 +2026,29 @@
 
     function closeModal() {
       document.getElementById('modalOverlay').classList.remove('open');
-      if (isSheetOpen) closeSheet();
+      if (state.isSheetOpen) closeSheet();
       document.body.style.overflow = '';
-      currentKey = null;
+      state.currentKey = null;
     }
 
     function openSheet() {
       document.getElementById('modalSheet').classList.add('show');
       document.getElementById('toggleSheetBtn').classList.add('hidden');
-      isSheetOpen = true;
+      state.isSheetOpen = true;
       document.getElementById('modalSheet').classList.remove('full');
-      isSheetFull = false;
+      state.isSheetFull = false;
     }
 
     function closeSheet() {
       document.getElementById('modalSheet').classList.remove('show', 'full');
       document.getElementById('toggleSheetBtn').classList.remove('hidden');
-      isSheetOpen = false;
-      isSheetFull = false;
+      state.isSheetOpen = false;
+      state.isSheetFull = false;
     }
 
     function toggleSheetFull() {
-      if (!isSheetOpen) return;
-      isSheetFull = !isSheetFull;
+      if (!state.isSheetOpen) return;
+      state.isSheetFull = !state.isSheetFull;
       document.getElementById('modalSheet').classList.toggle('full');
     }
 
@@ -2080,10 +2130,10 @@
     document.getElementById('sheetHandle').addEventListener('click', toggleSheetFull);
 
     document.getElementById('favToggleBtn').addEventListener('click', function() {
-      showingFavorites = !showingFavorites;
-      this.classList.toggle('active', showingFavorites);
+      state.showingFavorites = !state.showingFavorites;
+      this.classList.toggle('active', state.showingFavorites);
       var filters = document.getElementById('filters');
-      if (showingFavorites) {
+      if (state.showingFavorites) {
         filters.classList.add('hidden');
         document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
         document.querySelector('[data-filter="all"]').classList.add('active');
@@ -2091,26 +2141,25 @@
         filters.classList.remove('hidden');
         document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
         document.querySelector('[data-filter="all"]').classList.add('active');
-        currentFilter = 'all';
+        state.currentFilter = 'all';
       }
       renderHome();
     });
 
     document.querySelectorAll('.filter-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
-        if (showingFavorites) {
-          showingFavorites = false;
+        if (state.showingFavorites) {
+          state.showingFavorites = false;
           document.getElementById('favToggleBtn').classList.remove('active');
           document.getElementById('filters').classList.remove('hidden');
         }
         document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
         this.classList.add('active');
-        currentFilter = this.dataset.filter;
+        state.currentFilter = this.dataset.filter;
         renderHome();
       });
     });
 
-    // Toggle entre Coloração e Cuidados no Sheet
     document.getElementById('btnColoracao').addEventListener('click', function() {
       document.getElementById('listaColoracao').classList.add('show');
       document.getElementById('listaCuidados').classList.remove('show');
@@ -2133,7 +2182,7 @@
       var key = this.dataset.key;
       if (key) {
         toggleFav(key, this);
-        if (showingFavorites) renderHome();
+        if (state.showingFavorites) renderHome();
       }
     });
 
@@ -2151,7 +2200,7 @@
       if (e.key === 'Escape') {
         var zoomActive = document.getElementById('zoomOverlay').classList.contains('active');
         if (zoomActive) { toggleZoom(); return; }
-        if (isSheetOpen) { closeSheet(); return; }
+        if (state.isSheetOpen) { closeSheet(); return; }
         if (document.getElementById('modalOverlay').classList.contains('open')) { closeModal(); }
       }
     });
@@ -2167,8 +2216,8 @@
     handle.addEventListener('touchmove', function(e) {
       if (!isDragging) return;
       var diff = startY - e.touches[0].clientY;
-      if (diff > 40 && !isSheetFull && isSheetOpen) { toggleSheetFull(); isDragging = false; }
-      if (diff < -40 && isSheetFull && isSheetOpen) { toggleSheetFull(); isDragging = false; }
+      if (diff > 40 && !state.isSheetFull && state.isSheetOpen) { toggleSheetFull(); isDragging = false; }
+      if (diff < -40 && state.isSheetFull && state.isSheetOpen) { toggleSheetFull(); isDragging = false; }
     }, { passive: true });
     handle.addEventListener('touchend', function() { isDragging = false; }, { passive: true });
 
